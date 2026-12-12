@@ -11,9 +11,9 @@
   <meta property="og:description" content="Демонстрационная витрина. Оформление заказа отключено.">
   <meta property="og:image" content="https://deschainere2.github.io/odc-demo/cinema.webp">
   <link rel="icon" type="image/png" href="mark.png">
-  <link rel="stylesheet" href="store.css?v=2">
+  <link rel="stylesheet" href="store.css?v=4">
   <script defer src="collection.js?v=2"></script>
-  <script defer src="store.js?v=2"></script>
+  <script defer src="store.js?v=4"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -88,12 +88,21 @@
           <img class="hardware" src="monitor.webp" alt="">
           <button class="glass" data-act="watch" aria-label="Открыть выпуск">
             <video class="feed on" muted playsinline loop preload="none" poster="studio.webp" aria-hidden="true"></video>
-            <img class="feed" src="moto.webp" alt="">
-            <img class="feed" src="witches.webp" alt="">
+            <span class="feed still"><img src="moto.webp" alt="У мотоцикла"></span>
+            <span class="feed still"><img src="crossing.webp" alt="На пешеходном переходе"></span>
+            <span class="feed still"><img src="santa.webp" alt="Три портрета в банданах"></span>
+            <span class="feed still"><img class="duet" src="witches.webp" alt="Вдвоём в мастерской"></span>
+            <span class="feed still"><img class="sheet wall" src="witchbook.webp?v=4" alt="Портрет у стены с логотипом ODC"></span>
+            <span class="feed still"><img class="sheet notes" src="witchbook.webp?v=4" alt="Финальный кадр с надписями от руки"></span>
             <div class="scan"></div><canvas width="250" height="164" aria-hidden="true"></canvas>
             <span class="osd"><b>CH 01</b><time>00:00:00</time></span>
             <span class="tvstamp">ODC TV</span>
           </button>
+          <div class="takes" role="group" aria-label="Кадры съёмки" hidden>
+            <button type="button" aria-label="Кадр 1 из 3"></button>
+            <button type="button" aria-label="Кадр 2 из 3"></button>
+            <button type="button" aria-label="Кадр 3 из 3"></button>
+          </div>
           <button class="tuner" data-act="tuner" aria-label="Переключить канал"><img src="monitor.webp" alt=""></button>
         </div>
         <div class="station">

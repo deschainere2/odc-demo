@@ -146,7 +146,7 @@ function side(page,title,content,back='',focus){
   openPage(page,title,`<div class="inner">${content}</div>`,back,focus);
 }
 const archiveData={
-  look:{name:'Santa Muerte',url:'santamuerte',images:['santa.webp','moto.webp','street.jpg','exvoto.webp'],copy:'Мы начали с мексиканских ex-voto — рисунков, которыми люди благодарят за помощь. Нас заинтересовало, как рядом живут образы Девы Марии Гваделупской и Санта Муэрте. Эту встречу мы перенесли в уличную съёмку.'},
+  look:{name:'Santa Muerte',url:'santamuerte',images:['santa.webp','moto.webp','crossing.webp','street.jpg','exvoto.webp'],copy:'Мы начали с мексиканских ex-voto — рисунков, которыми люди благодарят за помощь. Нас заинтересовало, как рядом живут образы Девы Марии Гваделупской и Санта Муэрте. Эту встречу мы перенесли в уличную съёмку.'},
   witch:{name:'Sweet Witches',url:'swettwitches',images:['witches.webp','witchbook.webp'],copy:'Весной 2023 года мы выпустили первую женскую коллекцию. Красили вещи вручную в несколько слоёв, рисовали на рабочих листах. Отпечатки поцелуев, которые оставили девушки из команды, перешли с бумаги на одежду.'},
   summer:{name:'Summer ’25',url:'page72266515.html',images:['duo.webp','streetwear.webp'],copy:'В летней съёмке мы поставили рядом пары кадров. Попробуй проследить, как меняется силуэт, когда человек поворачивается или садится.'}
 };
@@ -358,8 +358,19 @@ const episodes=[
   ['Santa Muerte','Мы перенесли образы мексиканского народного искусства на московские улицы. Нажми на экран, чтобы рассмотреть принты вблизи.','Открыть съёмку'],
   ['Sweet Witches','Мы красили вещи слой за слоем. А часть рисунков для первой женской коллекции нашли в собственных рабочих записях.','Листать лукбук']
 ];
-let tvChannel=0, automatic=-1,staticFrame=0,pending=0, lastInk=-1, manualInk=false, anchored=false;
-let visibleTV=false,switchedAt=performance.now(),latestAuto=0;
+const feeds=all('.glass .feed'),takes=$('.takes'),takeButtons=all('.takes button');
+const filmStop=.43, takeLength=(1-filmStop)/(feeds.length-1), filmCue=.315;
+// Для каждого снимка заданы начальный и конечный планы [масштаб, x%, y%].
+const camera=[
+  [[1.05,0,0],[1.20,-3,1]],
+  [[1.18,5,0],[1.11,-3,-1]],
+  [[1.19,-3,3],[1.03,0,0]],
+  [[1.08,-2,1],[1.19,4,3]],
+  [[1.15,3,2],[1.04,0,-1]],
+  [[1.04,0,1],[1.17,-2,-4]]
+];
+let tvChannel=0, currentFeed=0,staticFrame=0,pending=0, lastInk=-1, manualInk=false, anchored=false;
+let visibleTV=false,switchedAt=performance.now(),latestAuto=-1;
 const clamp=n=>Math.min(1,Math.max(0,n));
 const step=(lo,hi,n)=>clamp((n-lo)/(hi-lo));
 const ease=n=>n*n*(3-2*n);
@@ -387,30 +398,65 @@ function activeVideo(){
   }
   if(feed.paused&&!feed.error)feed.play().catch(()=>{});
 }
-function tuneTV(index){
-  if(index===tvChannel)return;
+// Колесо и ручной выбор используют одну и ту же позицию на странице.
+function showTransmission(p){
+  const cursor=clamp((p-filmStop)/(1-filmStop))*(feeds.length-1);
+  const frame=p<filmStop?0:Math.min(feeds.length-1,1+Math.floor(cursor));
+  const index=Math.ceil(frame/takeButtons.length);
+  const next=feeds[frame];
+  if(frame){
+    const [start,end]=camera[frame-1];
+    const progress=clamp(cursor-(frame-1));
+    const [zoom,x,y]=start.map((a,i)=>a+(end[i]-a)*progress);
+    next.style.transform=reduce.matches?'none':`translate3d(${x.toFixed(2)}%,${y.toFixed(2)}%,0) scale(${zoom.toFixed(4)})`;
+  }
+  if(currentFeed===frame)return;
+  const backwards=frame<currentFeed;
+  const old=feeds[currentFeed];
+  old.getAnimations().forEach(a=>a.cancel());
+  old.classList.remove('on');
+  next.classList.add('on');
+  currentFeed=frame;
+  takes.hidden=!frame;
+  const take=(frame-1)%takeButtons.length;
+  const [title,copy,button]=episodes[index];
+  takeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===take));
+  screen.setAttribute('aria-label',button+' — '+title+(frame?', кадр '+(take+1)+'. '+next.firstElementChild.alt:''));
+  if(index===tvChannel){
+    // Короткое смещение развёртки внутри одного канала, без повторного включения ТВ.
+    if(!reduce.matches){
+      next.animate([{translate:backwards?'0 -1.4%':'0 1.4%'},{translate:'0 0'}],{duration:165,easing:'ease-out'});
+      $('.scan').animate([{opacity:.25},{opacity:1}],{duration:155});
+    }
+    return;
+  }
   tvChannel=index;
   switchedAt=performance.now();
-  const [title,copy,button]=episodes[index];
   $('.episode h2').textContent=title;
   $('.episode p').textContent=copy;
   $('.station .under').innerHTML=button+icon(index?'right':'play');
-  all('.feed').forEach((el,i)=>el.classList.toggle('on',index===i));
   all('[data-frequency]').forEach((el,i)=>el.setAttribute('aria-pressed',i===index));
   mark.textContent='CH '+pad(index+1);
-  screen.setAttribute('aria-label',button+' — '+title);
   dial.style.transform=`rotate(${(index-1)*60}deg)`;
   activeVideo();
   signalNoise();
   if(!reduce.matches){
     $('.episode').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
-    $('.feed.on').animate([{transform:'scaleY(.08) scaleX(1.2)'},{transform:'scaleY(1.12)',offset:.28},{transform:'none'}],{duration:255});
+    next.animate([{scale:'1.2 .08'},{scale:'1 1.12',offset:.28},{scale:'1 1'}],{duration:255});
   }
+}
+function tuneTV(index,take=0){
+  const target=index?filmStop+((index-1)*takeButtons.length+take+.42)*takeLength:filmCue;
+  if(!reduce.matches){
+    const span=transmission.offsetHeight-pinned.offsetHeight;
+    window.scrollTo({top:transmission.offsetTop+span*target,behavior:'instant'});
+  }
+  showTransmission(target);
 }
 function startTV(){
   const span=transmission.offsetHeight-pinned.offsetHeight;
-  window.scrollTo({top:reduce.matches?tv.getBoundingClientRect().top+scrollY-70:transmission.offsetTop+.34*span,behavior:reduce.matches?'instant':'smooth'});
-  tuneTV(0);
+  window.scrollTo({top:reduce.matches?tv.getBoundingClientRect().top+scrollY-70:transmission.offsetTop+filmCue*span,behavior:reduce.matches?'instant':'smooth'});
+  if(reduce.matches)showTransmission(filmCue);
 }
 function pressInk(value){
   if(value===lastInk)return;
@@ -435,6 +481,7 @@ blade.addEventListener('pointerdown',e=>{
 });
 blade.addEventListener('pointermove',dragPrint);
 all('[data-frequency]').forEach(btn=>btn.addEventListener('click',()=>tuneTV(+btn.dataset.frequency)));
+takeButtons.forEach((btn,i)=>btn.addEventListener('click',()=>tuneTV(tvChannel,i)));
 swipe(screen,dir=>tuneTV((tvChannel+dir+3)%3));
 screen.setAttribute('aria-label','Смотреть фильм — Внутри ODC');
 const timeMsk=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -466,17 +513,12 @@ function renderMotion(){
       writeVar(pinned,'tune',ease(step(.076,.175,p)).toFixed(4));
       writeVar(pinned,'words',ease(step(.139,.21,p)).toFixed(4));
       writeVar(pinned,'track',p.toFixed(4));
-      if(automatic>=0&&p>.116&&latestAuto<=.116&&visibleTV)signalNoise();
+      if(latestAuto>=0&&p>.116&&latestAuto<=.116&&visibleTV)signalNoise();
       latestAuto=p;
     }
-    const selected=p<.48?0:p<.75?1:2;
-    if(automatic!==selected){
-      automatic=selected;
-      if(visibleTV||p===0)tuneTV(selected);
-    }
+    if(visibleTV||p===0)showTransmission(p);
     if(hero.inert!==passed)hero.inert=passed;
     if(tv.inert===passed)tv.inert=!passed;
-    if(!passed&&p===0&&tvChannel!==0)tuneTV(0);
     if(wasVisible!==visibleTV||visibleTV)activeVideo();
     anchored=bounds.bottom<=0;
     writeVar($('#header'),'progress',clamp(scrollY/Math.max(1,scrollHeight-h)));
