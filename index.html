@@ -11,9 +11,9 @@
   <meta property="og:description" content="Демонстрационная витрина. Оформление заказа отключено.">
   <meta property="og:image" content="https://deschainere2.github.io/odc-demo/cinema.webp">
   <link rel="icon" type="image/png" href="mark.png">
-  <link rel="stylesheet" href="store.css">
-  <script defer src="collection.js"></script>
-  <script defer src="store.js"></script>
+  <link rel="stylesheet" href="store.css?v=2">
+  <script defer src="collection.js?v=2"></script>
+  <script defer src="store.js?v=2"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -42,7 +42,7 @@
     <button class="icon mobile" data-act="menu" aria-label="Открыть меню"><svg><use href="#menu"/></svg></button>
     <a class="wordmark" href="#top" aria-label="ODC — на главную"><img src="logo.png" alt="ODC — Old Dad’s Carbine"></a>
     <nav aria-label="Главное меню" class="mainnav">
-      <a href="#catalog" data-reset>Каталог</a><button data-act="collections">Коллекции</button><a href="#about">О бренде</a><a href="#room">Шоурум</a>
+      <a href="#catalog" data-reset>Каталог</a><button data-act="collections">Коллекции</button><button data-act="air">ODC TV</button><a href="#about">О нас</a><a href="#room">Шоурум</a>
     </nav>
     <div class="tools">
       <button class="icon find desktop" data-act="search" aria-label="Поиск"><svg><use href="#search"/></svg></button>
@@ -51,18 +51,20 @@
     </div>
   </header>
   <main>
-    <section class="hero" id="top" aria-label="Кадры ODC" aria-roledescription="Карусель">
+    <div class="transmission" id="top"><div class="pinned">
+    <section class="hero" aria-label="Кадры ODC" aria-roledescription="Карусель">
       <div class="frames">
-        <img class="active" src="cinema.webp" alt="Модель в мастерской. Концептуальная съёмка для демо" fetchpriority="high">
+        <picture><source media="(max-aspect-ratio: 4/5)" srcset="cinema-mobile.webp"><img class="active" src="cinema.webp" alt="Модель в футболке ODC. Образ для концепта" fetchpriority="high"></picture>
         <img src="santa.webp" aria-hidden="true" alt="Коллекция Santa Muerte">
         <img src="studio.webp" aria-hidden="true" alt="Одежда и рабочий стол в студии ODC">
       </div>
+      <div class="broadcast-id" aria-hidden="true"><i></i>ODC TV <span>/</span> MSK <time id="msk"></time></div>
       <div class="bottom">
         <div class="hero-copy">
           <div class="caption-4 reel-label"><span class="reel" aria-hidden="true"></span><span id="eyebrow">Коллекция</span></div>
           <h1 class="display" aria-live="polite">Cinema Club</h1>
           <div class="actions"><button class="btn" id="mainAction" data-act="cinema">Смотреть коллекцию <svg><use href="#down"/></svg></button>
-          <button class="film-link" data-act="film"><span><svg><use href="#play"/></svg></span>Фильм ODC</button></div>
+          <button class="film-link" data-act="film"><span><svg><use href="#play"/></svg></span>Наш фильм</button></div>
         </div>
         <div class="reels">
           <div class="reel-ctrl">
@@ -77,7 +79,38 @@
           </div>
         </div>
       </div>
+      <button class="cue" data-act="air" aria-label="Перейти к ODC TV"><span></span>Листай вниз</button>
     </section>
+    <section id="broadcast" aria-label="ODC TV" inert>
+      <div class="tvsig" aria-hidden="true">ODC TV</div>
+      <div class="receiver">
+        <div class="chassis">
+          <img class="hardware" src="monitor.webp" alt="">
+          <button class="glass" data-act="watch" aria-label="Открыть выпуск">
+            <video class="feed on" muted playsinline loop preload="none" poster="studio.webp" aria-hidden="true"></video>
+            <img class="feed" src="moto.webp" alt="">
+            <img class="feed" src="witches.webp" alt="">
+            <div class="scan"></div><canvas width="250" height="164" aria-hidden="true"></canvas>
+            <span class="osd"><b>CH 01</b><time>00:00:00</time></span>
+            <span class="tvstamp">ODC TV</span>
+          </button>
+          <button class="tuner" data-act="tuner" aria-label="Переключить канал"><img src="monitor.webp" alt=""></button>
+        </div>
+        <div class="station">
+          <div class="channel-row" aria-label="Каналы ODC TV">
+            <div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <b>ODC TV</b>
+            <button data-frequency="0" aria-label="Канал 1" aria-pressed="true">01</button>
+            <button data-frequency="1" aria-label="Канал 2" aria-pressed="false">02</button>
+            <button data-frequency="2" aria-label="Канал 3" aria-pressed="false">03</button>
+          </div>
+          <div class="episode"><h2>Внутри ODC</h2><p>Мы сняли короткий фильм о людях и вещах ODC. Листай дальше или переключай каналы ручкой на телевизоре.</p></div>
+          <button class="under" data-act="watch">Наш фильм <svg><use href="#play"/></svg></button>
+          <div class="scale" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+    </div></div>
     <section id="catalog" class="section" aria-label="Каталог">
       <div class="catalog-head">
         <h2 class="heading-2">Каталог <sup id="total"></sup></h2>
@@ -88,22 +121,59 @@
       </div>
       <div id="grid" class="grid"></div>
     </section>
-    <section id="about" class="section story">
-      <div class="visual"><img src="workshop.webp" loading="lazy" alt="Стойка с одеждой в мастерской ODC"></div>
-      <div class="story-copy">
-        <p class="caption-4">Old Dad’s Carbine, Москва</p>
-        <h2 class="heading-2 words">От эскиза до шоурума в одной мастерской</h2>
-        <p>С 2016 года в ODC шьют одежду, смешивают собственные оттенки и печатают принты вручную. В коллекциях встречаются кадры из любимых фильмов, музыка и уличная культура.</p>
-        <button class="under" data-act="film">Смотреть фильм <svg><use href="#play"/></svg></button>
+    <section id="about" aria-label="О нас">
+      <div class="origin">
+        <img src="crossing.webp" alt="На съёмке нашей коллекции Santa Muerte" loading="lazy">
+        <div class="origin-copy"><div class="code">Москва &nbsp; / &nbsp; Old Dad’s Carbine</div><h2>Мы — ODC</h2></div>
+        <div class="year" aria-hidden="true">2016</div>
+      </div>
+      <div class="bio section">
+        <div><p class="code">01 &nbsp; / &nbsp; С чего мы начали</p><h2 class="words">Мы шьём в Москве с 2016 года.</h2></div>
+        <div class="prose"><p>Бывает, пересматриваешь фильм ради одной сцены. Мы такие сцены переносим на ткань. Так у нас появился Cinema Club. На спине Rocky мы оставили целый кадр, а спереди — пару боксёрских перчаток.</p>
+        <p>Иногда отправной точкой становится музыка, фасад старого дома или рисунок на полях. Мы собираем эти детали в мастерской на Малой Семёновской. Здесь же строим выкройки, шьём и примеряем первые образцы.</p>
+        <button class="under" data-act="product" data-id="rocky">Рассмотреть Rocky <svg><use href="#right"/></svg></button></div>
+      </div>
+      <div class="lab section">
+        <div class="press">
+          <img src="resist1.webp" loading="lazy" alt="Фактура трикотажа Resistance 01">
+          <img class="pigment" src="resist1.webp" loading="lazy" alt="Розовый принт крупным планом">
+          <div class="blade"><span>↕</span></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Проявить цвет принта">
+          <span class="readout">ODC LAB &nbsp; / &nbsp; <output>50%</output></span>
+        </div>
+        <div class="prose"><p class="code">02 &nbsp; / &nbsp; Наша лаборатория</p>
+          <h2>Краска <br>и сетка</h2>
+          <p>Мы сами смешиваем оттенки по своим рецептам. У Resistance 01 пигмент подчёркивает каждый шов. По этим линиям легко проследить крой свитшота.</p>
+          <p>Розовый рисунок мы нанесли шелкографией. Для этого протягиваем краску через сетку плоским инструментом — ракелем. Попробуй сдвинуть планку на фото.</p>
+          <button class="under" data-act="product" data-id="resist">Открыть Resistance 01 <svg><use href="#right"/></svg></button>
+        </div>
+      </div>
+      <div class="bio section community"><div><p class="code">03 &nbsp; / &nbsp; Люди вокруг нас</p><h2>В кадре<br>и за кадром</h2></div>
+        <div class="prose"><p>В нашей первой женской коллекции Sweet Witches мы пустили в ход рабочие записи. Девушки из команды оставили на них отпечатки поцелуев. Так родилась часть принтов. А с цветом мы экспериментировали вручную, слой за слоем.</p>
+        <p>Мы любим смотреть, как вы носите наши вещи. Вы по-своему сочетаете цвета и объёмы, и мы начинаем иначе смотреть на знакомый крой.</p>
+        <button class="under" data-act="collections">Наши коллекции <svg><use href="#right"/></svg></button></div>
+      </div>
+      <div class="negative" aria-label="Архив съёмок">
+        <div class="contact">
+          <button data-act="look"><img src="people.webp" alt="Santa Muerte" loading="lazy"><span>01 &nbsp; Santa Muerte ↗</span></button>
+          <button data-act="witch"><img src="witch.webp" alt="Sweet Witches" loading="lazy"><span>02 &nbsp; Sweet Witches ↗</span></button>
+          <button data-act="summer"><img src="duo.webp" alt="Summer ’25" loading="lazy"><span>03 &nbsp; Summer ’25 ↗</span></button>
+          <button data-act="look"><img src="moto.webp" alt="Съёмка у мотоцикла" loading="lazy"><span>04 &nbsp; Santa Muerte ↗</span></button>
+          <button data-act="summer"><img src="streetwear.webp" alt="Summer ’25" loading="lazy"><span>05 &nbsp; Summer ’25 ↗</span></button>
+        </div>
       </div>
     </section>
-    <section id="room" class="section story reverse">
-      <div class="visual"><img src="loft.jpg" loading="lazy" alt="Московский шоурум ODC на верхнем этаже особняка"></div>
-      <div class="story-copy">
-        <p class="caption-4">Арт-кластер «Гамма»</p>
-        <h2 class="heading-2">Шоурум</h2>
-        <p>Москва, Малая Семёновская, д. 5, стр. 10<br>Верхний этаж особняка 1914 года<br>Ежедневно с 13:00 до 21:00</p>
-        <a class="under" href="https://yandex.ru/maps/?text=Москва%20Малая%20Семёновская%205%20строение%2010" target="_blank" rel="noopener noreferrer">Открыть на карте <svg><use href="#out"/></svg></a>
+    <section id="room">
+      <div class="venue">
+        <img src="loft.jpg" class="loft" loading="lazy" alt="Наш шоурум на верхнем этаже особняка">
+        <img src="workshop.webp" class="rack" loading="lazy" alt="Стойка с нашей одеждой">
+        <img src="inshop.webp" class="portrait-room" loading="lazy" alt="У нас в мастерской">
+      </div>
+      <div class="visit">
+        <p class="code">04 &nbsp; / &nbsp; Наш шоурум</p><h2>Заходи<br>к нам</h2>
+        <p>У нас можно примерить вещи там, где мы их сшили. Поднимайся на верхний этаж особняка 1914 года в арт-кластере «Гамма».</p>
+        <p>Москва, Малая Семёновская, д. 5, стр. 10<br>Ждём тебя каждый день с 13:00 до 21:00</p>
+        <a class="under" href="https://yandex.ru/maps/?text=Москва%20Малая%20Семёновская%205%20строение%2010" target="_blank" rel="noopener noreferrer">Найти нас на карте <svg><use href="#out"/></svg></a>
       </div>
     </section>
   </main>
