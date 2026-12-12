@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#090909">
+  <script id="version-gate">
+    // Ссылка из QR-кода открывает витрину без номера версии.
+    const activeVersion = '5';
+    const versions = new URLSearchParams(location.search).getAll('v');
+    if (location.protocol !== 'file:' && versions.some(v => v !== activeVersion)) {
+      document.documentElement.hidden = true;
+      location.replace('./unavailable.html');
+    }
+  </script>
   <title>ODC — Cinema Club / Концепт магазина</title>
   <meta name="description" content="Независимый прототип магазина ODC. Коллекции, вещи и московский шоурум. Покупки отключены.">
   <meta property="og:title" content="ODC / Cinema Club — дизайн-концепт">
