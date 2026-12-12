@@ -239,14 +239,14 @@ dialog[data-page="film"] video{height:calc(100dvh - 72px);object-fit:contain}
   .frames>img:nth-child(2){object-position:53% 50%}
   .frames>img:nth-child(3){object-position:73% 50%}
   .frames:after{background:linear-gradient(180deg,#0009,transparent 24%,transparent 34%,#0005 53%,#090909 99%)}
-  .bottom{display:grid;gap:36px;padding:0 var(--edge) 24px}
+  .bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding:0 var(--edge) 24px}
   .display{font-size:clamp(44px,12.4vw,76px);margin:12px 0 24px -.045em;line-height:1.04}
   .reel-label{font-size:12px;gap:8px}
   .actions{gap:16px}
   .actions .btn{padding:12px 14px;min-height:48px;gap:12px;font-size:13px}
   .film-link{font-size:12px;gap:8px}
   .film-link span{height:28px;width:28px}
-  .reels{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+  .reels{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:16px}
   .reel-ctrl{gap:12px;margin:0}
   .digits{font-size:12px;gap:8px}
   .digits b{width:16px}
@@ -255,8 +255,7 @@ dialog[data-page="film"] video{height:calc(100dvh - 72px);object-fit:contain}
   .step .icon{min-width:36px}
   #catalog{padding:32px 0 40px}
   .heading-2{font-size:32px}
-  .filters{gap:0 18px;margin:8px 0 20px;font-size:13px;white-space:nowrap}
-  .filters{max-width:308px;column-gap:22px}
+  .filters{gap:0 22px;margin:8px 0 20px;font-size:13px;white-space:nowrap;max-width:308px}
   .filters button:focus-visible{outline-offset:-1px}
   .grid{gap:24px 8px}
   .item-desc{font-size:14px;line-height:20px;gap:4px;margin-top:8px}
@@ -300,8 +299,7 @@ dialog[data-page="film"] video{height:calc(100dvh - 72px);object-fit:contain}
   .digits span:after{content:' /'}
   .reel-ctrl{gap:4px}
   .thumbs button{width:min(13vw,46px)}
-  .filters{gap:0 12px;font-size:12px}
-  .filters{max-width:260px;column-gap:18px}
+  .filters{gap:0 18px;font-size:12px;max-width:260px}
 }
 @media(max-width:360px){
   .actions .btn{font-size:12px;padding:12px 10px;gap:6px}
