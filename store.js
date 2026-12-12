@@ -359,15 +359,17 @@ const episodes=[
   ['Sweet Witches','Мы красили вещи слой за слоем. А часть рисунков для первой женской коллекции нашли в собственных рабочих записях.','Листать лукбук']
 ];
 const feeds=all('.glass .feed'),takes=$('.takes'),takeButtons=all('.takes button');
-const filmStop=.43, takeLength=(1-filmStop)/(feeds.length-1), filmCue=.315;
+// После появления ТВ до первой фотографии остаётся один короткий шаг прокрутки.
+const filmCue=.25, filmHoldPx=88;
+let filmStop=filmCue+.06;
 // Для каждого снимка заданы начальный и конечный планы [масштаб, x%, y%].
 const camera=[
-  [[1.05,0,0],[1.20,-3,1]],
-  [[1.18,5,0],[1.11,-3,-1]],
-  [[1.19,-3,3],[1.03,0,0]],
-  [[1.08,-2,1],[1.19,4,3]],
-  [[1.15,3,2],[1.04,0,-1]],
-  [[1.04,0,1],[1.17,-2,-4]]
+  [[1.04,0,0],[1.15,-3,2]],
+  [[1.16,7,0],[1.16,-7,0]],
+  [[1.025,0,0],[1.09,-2,-2]],
+  [[1.06,1,-1],[1.17,-3,3]],
+  [[1.08,0,3],[1.08,0,-3]],
+  [[1,0,0],[1,0,0]]
 ];
 let tvChannel=0, currentFeed=0,staticFrame=0,pending=0, lastInk=-1, manualInk=false, anchored=false;
 let visibleTV=false,switchedAt=performance.now(),latestAuto=-1;
@@ -409,6 +411,7 @@ function showTransmission(p){
     const progress=clamp(cursor-(frame-1));
     const [zoom,x,y]=start.map((a,i)=>a+(end[i]-a)*progress);
     next.style.transform=reduce.matches?'none':`translate3d(${x.toFixed(2)}%,${y.toFixed(2)}%,0) scale(${zoom.toFixed(4)})`;
+    if(frame===feeds.length-1)next.style.setProperty('--cut',reduce.matches?'0.5':progress.toFixed(3));
   }
   if(currentFeed===frame)return;
   const backwards=frame<currentFeed;
@@ -421,7 +424,8 @@ function showTransmission(p){
   const take=(frame-1)%takeButtons.length;
   const [title,copy,button]=episodes[index];
   takeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===take));
-  screen.setAttribute('aria-label',button+' — '+title+(frame?', кадр '+(take+1)+'. '+next.firstElementChild.alt:''));
+  const caption=next.dataset.caption || next.firstElementChild?.alt;
+  screen.setAttribute('aria-label',button+' — '+title+(frame?', кадр '+(take+1)+'. '+caption:''));
   if(index===tvChannel){
     // Короткое смещение развёртки внутри одного канала, без повторного включения ТВ.
     if(!reduce.matches){
@@ -446,6 +450,7 @@ function showTransmission(p){
   }
 }
 function tuneTV(index,take=0){
+  const takeLength=(1-filmStop)/(feeds.length-1);
   const target=index?filmStop+((index-1)*takeButtons.length+take+.42)*takeLength:filmCue;
   if(!reduce.matches){
     const span=transmission.offsetHeight-pinned.offsetHeight;
@@ -499,22 +504,25 @@ function renderMotion(){
   pending=0;
   const h=innerHeight, reduced=reduce.matches;
   const bounds=transmission.getBoundingClientRect();
-  const p=clamp(-bounds.top/Math.max(1,bounds.height-pinned.offsetHeight));
+  const span=Math.max(1,bounds.height-pinned.offsetHeight);
+  const p=clamp(-bounds.top/span);
+  if(!reduced)filmStop=filmCue+filmHoldPx/Math.max(600,span);
+  const intro=p/filmCue;
   const rect=origin.getBoundingClientRect(),bench=lab.getBoundingClientRect(),film=strip.getBoundingClientRect(),venue=room.getBoundingClientRect();
   const scrollHeight=document.documentElement.scrollHeight;
-  const passed=p>.137;
-  const z=reduced?1:ease(step(.005,.203,p));
+  const passed=intro>.65;
+  const z=reduced?1:ease(step(.024,.966,intro));
   const wasVisible=visibleTV;
-  visibleTV=(reduced?onScreen(tv.getBoundingClientRect(),h):(bounds.bottom>0&&p>.085));
+  visibleTV=(reduced?onScreen(tv.getBoundingClientRect(),h):(bounds.bottom>0&&intro>.4));
   if(!reduced){
     if(bounds.bottom>0||!anchored){
       writeVar(pinned,'zoom',z.toFixed(4));
-      writeVar(pinned,'intro',(1-ease(step(.015,.178,p))).toFixed(4));
-      writeVar(pinned,'tune',ease(step(.076,.175,p)).toFixed(4));
-      writeVar(pinned,'words',ease(step(.139,.21,p)).toFixed(4));
+      writeVar(pinned,'intro',(1-ease(step(.07,.85,intro))).toFixed(4));
+      writeVar(pinned,'tune',ease(step(.36,.83,intro)).toFixed(4));
+      writeVar(pinned,'words',ease(step(.66,1,intro)).toFixed(4));
       writeVar(pinned,'track',p.toFixed(4));
-      if(latestAuto>=0&&p>.116&&latestAuto<=.116&&visibleTV)signalNoise();
-      latestAuto=p;
+      if(latestAuto>=0&&intro>.55&&latestAuto<=.55&&visibleTV)signalNoise();
+      latestAuto=intro;
     }
     if(visibleTV||p===0)showTransmission(p);
     if(hero.inert!==passed)hero.inert=passed;

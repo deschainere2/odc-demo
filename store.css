@@ -310,7 +310,7 @@ dialog[data-page="film"] video{height:calc(100dvh - 72px);object-fit:contain}
 /* Первый экран уходит в кинескоп при прокрутке. */
 html{scrollbar-color:#555 #111}
 header:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--progress,0))}
-.transmission{height:332vh;height:calc(100svh + max(232svh,1480px));position:relative;background:#030303}
+.transmission{height:280vh;height:calc(100svh + max(177svh,1120px) + 115px);position:relative;background:#030303}
 .pinned{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:clip;overflow-anchor:none;isolation:isolate;--zoom:0;--intro:1;--tune:0;--words:0;--track:0}
 .hero{height:100%;min-height:0;max-height:none;z-index:2;opacity:var(--intro);transform:scale(calc(.72 + var(--intro)*.28));transform-origin:42% 52%;border-radius:calc((1 - var(--intro))*9%);background:#080808}
 [inert]{pointer-events:none}
@@ -340,11 +340,20 @@ header:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#
 .glass .feed.on{opacity:1}
 .glass .still{overflow:hidden;transition:transform .32s ease-out}
 .still img{width:100%;height:100%;object-fit:cover}
-.still .duet{object-position:55% 50%}
-/* Две фотографии с правой полосы оригинального лукбука Sweet Witches. */
-.still .sheet{position:absolute;width:300%;height:auto;max-width:none;left:50%;top:50%}
-.still .wall{transform:translate(-68.35%,-57.7%)}
-.still .notes{transform:translate(-68.35%,-80.6%)}
+/* Вырез в экране CRT показывает отдельные кадры с контактных листов ODC. */
+.still .details-strip,.still .arcade,.still .sheet{position:absolute;height:auto;max-width:none;left:50%;top:50%}
+.still .details-strip{width:154%;transform:translate(-67%,-24.4%);filter:brightness(1.34)}
+.still .arcade{width:214%;transform:translate(-76%,-25.1%)}
+.still .sheet{width:300%}
+.still .atelier{transform:translate(-68.35%,-12.7%)}
+.still.diptych{display:grid;grid-template-columns:1fr 1fr;gap:1.3%;background:#030303}
+.diptych>span{position:relative;overflow:hidden}
+.still .records{transform:translate(-68.35%,-38.1%)}
+.still .canvas{transform:translate(-31.65%,-61.3%)}
+.credits .zip{width:475%;transform:translate(-33.7%,-83.9%);filter:brightness(.46)}
+.credits .lettering{position:absolute;height:auto;filter:brightness(0) invert(1) drop-shadow(0 1px 3px #0005);transform:rotate(-7deg);transition:translate .4s ease-out}
+.credits .sweet{width:55%;left:17%;top:29%;translate:calc((var(--cut,.5) - .5)*12%) 0}
+.credits .witches{width:65%;left:21%;top:48%;translate:calc((.5 - var(--cut,.5))*12%) 0}
 .takes{position:absolute;display:flex;align-items:center;left:18.4%;bottom:32%;transform:translateY(50%);z-index:2}
 .takes button{display:grid;place-items:center;width:clamp(34px,3.8vw,60px);height:44px}
 .takes button:before{content:'';width:83%;height:3px;background:#fff7;box-shadow:0 1px 5px #000b}
@@ -404,6 +413,8 @@ header:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#
 .pigment{clip-path:inset(0 0 calc(100% - var(--inked)) 0)}
 .press .blade{position:absolute;left:0;right:0;top:clamp(22px,var(--inked),calc(100% - 22px));transform:translateY(-50%);height:12px;background:linear-gradient(#191919,#ddd 10%,#777 24%,#eee 45%,#999 58%,#333 71%,#111 88%);box-shadow:0 9px 24px #0008;pointer-events:auto;cursor:ns-resize;touch-action:none;user-select:none;z-index:2}
 .blade:before{content:"";position:absolute;inset:-22px 0;touch-action:none}
+.blade svg{width:21px;height:21px;pointer-events:none}
+.contact span svg,footer nav a svg{display:inline-block;width:1em;height:1em;vertical-align:-.1em;stroke-width:1.9}
 .blade span{position:absolute;left:50%;top:50%;translate:-50% -50%;width:55px;height:42px;border:1px solid #555;display:grid;place-items:center;font-size:20px;background:#171717;color:white;border-radius:3px;box-shadow:inset 0 1px #aaa,0 6px 8px #0007}
 .readout{position:absolute;bottom:26px;left:12px;background:#101010;color:#ddd;padding:7px 10px;pointer-events:none}
 .press input{writing-mode:vertical-lr;direction:ltr;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;touch-action:pan-y}
