@@ -14,15 +14,15 @@
       location.replace('./unavailable.html');
     }
   </script>
-  <title>ODC — Cinema Club / Концепт магазина</title>
+  <title>ODC — Summer ’25 / Концепт магазина</title>
   <meta name="description" content="Независимый прототип магазина ODC. Коллекции, вещи и московский шоурум. Покупки отключены.">
-  <meta property="og:title" content="ODC / Cinema Club — дизайн-концепт">
+  <meta property="og:title" content="ODC / Summer ’25 — дизайн-концепт">
   <meta property="og:description" content="Демонстрационная витрина. Оформление заказа отключено.">
-  <meta property="og:image" content="https://deschainere2.github.io/odc-demo/cinema.webp">
+  <meta property="og:image" content="https://deschainere2.github.io/odc-demo/cinema.webp?rev=6">
   <link rel="icon" type="image/png" href="mark.png">
-  <link rel="stylesheet" href="store.css?v=5">
-  <script defer src="collection.js?v=2"></script>
-  <script defer src="store.js?v=5"></script>
+  <link rel="stylesheet" href="store.css?rev=6">
+  <script defer src="collection.js?rev=6"></script>
+  <script defer src="store.js?rev=6"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -63,7 +63,7 @@
     <div class="transmission" id="top"><div class="pinned">
     <section class="hero" aria-label="Кадры ODC" aria-roledescription="Карусель">
       <div class="frames">
-        <picture><source media="(max-aspect-ratio: 4/5)" srcset="cinema-mobile.webp"><img class="active" src="cinema.webp" alt="Модель в футболке ODC. Образ для концепта" fetchpriority="high"></picture>
+        <picture><source media="(max-aspect-ratio: 4/5)" srcset="cinema-mobile.webp?rev=6"><img class="active" src="cinema.webp?rev=6" alt="Студийный портрет из нашей съёмки Summer ’25" fetchpriority="high"></picture>
         <img src="santa.webp" aria-hidden="true" alt="Коллекция Santa Muerte">
         <img src="studio.webp" aria-hidden="true" alt="Одежда и рабочий стол в студии ODC">
       </div>
@@ -71,8 +71,8 @@
       <div class="bottom">
         <div class="hero-copy">
           <div class="caption-4 reel-label"><span class="reel" aria-hidden="true"></span><span id="eyebrow">Коллекция</span></div>
-          <h1 class="display" aria-live="polite">Cinema Club</h1>
-          <div class="actions"><button class="btn" id="mainAction" data-act="cinema">Смотреть коллекцию <svg><use href="#down"/></svg></button>
+          <h1 class="display" aria-live="polite">Summer ’25</h1>
+          <div class="actions"><button class="btn" id="mainAction" data-act="summer">Смотреть коллекцию <svg><use href="#right"/></svg></button>
           <button class="film-link" data-act="film"><span><svg><use href="#play"/></svg></span>Наш фильм</button></div>
         </div>
         <div class="reels">
@@ -82,7 +82,7 @@
             <button class="icon" aria-label="Следующий кадр" data-act="next"><svg><use href="#right"/></svg></button></div>
           </div>
           <div class="thumbs">
-            <button data-channel="0" aria-label="Cinema Club" aria-pressed="true"><img src="cinema.webp" alt=""></button>
+            <button data-channel="0" aria-label="Summer ’25" aria-pressed="true"><picture><source media="(max-aspect-ratio: 4/5)" srcset="cinema-mobile.webp?rev=6"><img src="cinema.webp?rev=6" alt=""></picture></button>
             <button data-channel="1" aria-label="Santa Muerte" aria-pressed="false"><img src="santa.webp" alt=""></button>
             <button data-channel="2" aria-label="Студия ODC" aria-pressed="false"><img src="studio.webp" alt=""></button>
           </div>
@@ -94,21 +94,21 @@
       <div class="tvsig" aria-hidden="true">ODC TV</div>
       <div class="receiver">
         <div class="chassis">
-          <img class="hardware" src="monitor.webp" alt="">
+          <img decoding="async" class="hardware" src="monitor.webp" alt="">
           <button class="glass" data-act="watch" aria-label="Открыть выпуск">
             <video class="feed on" muted playsinline loop preload="none" poster="studio.webp" aria-hidden="true"></video>
             <span class="feed still"><img src="tv-steps.webp" alt="На ступенях с собакой"></span>
-            <span class="feed still"><img class="details-strip" src="tv-details.webp" alt="Карманы карго и бандана с принтом"></span>
-            <span class="feed still"><img class="arcade" src="tv-boxer.webp" alt="У игрового автомата Rocky Boxer"></span>
-            <span class="feed still"><img class="sheet atelier" src="witchbook.webp?v=4" alt="Среди швейных машин"></span>
+            <span class="feed still"><img decoding="async" class="details-strip" src="tv-details.webp" alt="Карманы карго и бандана с принтом"></span>
+            <span class="feed still"><img decoding="async" class="arcade" src="tv-boxer.webp" alt="У игрового автомата Rocky Boxer"></span>
+            <span class="feed still"><img decoding="async" class="sheet atelier" src="witchbook.webp?v=4" alt="Среди швейных машин"></span>
             <span class="feed still diptych" data-caption="Два образа в мастерской">
-              <span><img class="sheet records" src="witchbook.webp?v=4" alt="Белая футболка у полки с пластинками"></span>
-              <span><img class="sheet canvas" src="witchbook.webp?v=4" alt="Жилет у картины"></span>
+              <span><img decoding="async" class="sheet records" src="witchbook.webp?v=4" alt="Белая футболка у полки с пластинками"></span>
+              <span><img decoding="async" class="sheet canvas" src="witchbook.webp?v=4" alt="Жилет у картины"></span>
             </span>
             <span class="feed still credits">
-              <img class="sheet zip" src="witchbook.webp?v=4" alt="Деталь худи и рукописный знак Sweet Witches">
-              <img class="lettering sweet" src="tv-sweet.png" alt="">
-              <img class="lettering witches" src="tv-witches.png" alt="">
+              <img decoding="async" class="sheet zip" src="witchbook.webp?v=4" alt="Деталь худи и рукописный знак Sweet Witches">
+              <img decoding="async" class="lettering sweet" src="tv-sweet.png" alt="">
+              <img decoding="async" class="lettering witches" src="tv-witches.png" alt="">
             </span>
             <div class="scan"></div><canvas width="250" height="164" aria-hidden="true"></canvas>
             <span class="osd"><b>CH 01</b><time>00:00:00</time></span>
@@ -161,7 +161,7 @@
       <div class="lab section">
         <div class="press">
           <img src="resist1.webp" loading="lazy" alt="Фактура трикотажа Resistance 01">
-          <img class="pigment" src="resist1.webp" loading="lazy" alt="Розовый принт крупным планом">
+          <img decoding="async" class="pigment" src="resist1.webp" loading="lazy" alt="Розовый принт крупным планом">
           <div class="blade" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6.5 8.5 12 3l5.5 5.5m-11 7L12 21l5.5-5.5"/></svg></span></div>
           <input type="range" min="0" max="100" value="50" aria-label="Проявить цвет принта">
           <span class="readout">ODC LAB &nbsp; / &nbsp; <output>50%</output></span>
@@ -180,11 +180,11 @@
       </div>
       <div class="negative" aria-label="Архив съёмок">
         <div class="contact">
-          <button data-act="look"><img src="people.webp" alt="Santa Muerte" loading="lazy"><span>01 &nbsp; Santa Muerte <svg aria-hidden="true"><use href="#out"/></svg></span></button>
-          <button data-act="witch"><img src="witch.webp" alt="Sweet Witches" loading="lazy"><span>02 &nbsp; Sweet Witches <svg aria-hidden="true"><use href="#out"/></svg></span></button>
-          <button data-act="summer"><img src="duo.webp" alt="Summer ’25" loading="lazy"><span>03 &nbsp; Summer ’25 <svg aria-hidden="true"><use href="#out"/></svg></span></button>
-          <button data-act="look"><img src="moto.webp" alt="Съёмка у мотоцикла" loading="lazy"><span>04 &nbsp; Santa Muerte <svg aria-hidden="true"><use href="#out"/></svg></span></button>
-          <button data-act="summer"><img src="streetwear.webp" alt="Summer ’25" loading="lazy"><span>05 &nbsp; Summer ’25 <svg aria-hidden="true"><use href="#out"/></svg></span></button>
+          <button data-act="look"><img src="people.webp" alt="Santa Muerte" loading="lazy"><span>01 &nbsp; Santa Muerte <svg aria-hidden="true"><use href="#right"/></svg></span></button>
+          <button data-act="witch"><img src="witch.webp" alt="Sweet Witches" loading="lazy"><span>02 &nbsp; Sweet Witches <svg aria-hidden="true"><use href="#right"/></svg></span></button>
+          <button data-act="summer"><img src="duo.webp" alt="Summer ’25" loading="lazy"><span>03 &nbsp; Summer ’25 <svg aria-hidden="true"><use href="#right"/></svg></span></button>
+          <button data-act="salina"><img src="salina.webp" alt="Три образа у воды" loading="lazy" decoding="async"><span>04 &nbsp; Santa Marina Salina <svg aria-hidden="true"><use href="#right"/></svg></span></button>
+          <button data-act="spring"><img src="spring.webp" alt="За кулисами весенней съёмки" loading="lazy" decoding="async"><span>05 &nbsp; Spring Summer ’23 <svg aria-hidden="true"><use href="#right"/></svg></span></button>
         </div>
       </div>
     </section>
@@ -204,7 +204,7 @@
   </main>
   <footer>
     <a class="wordmark" href="#top"><img loading="lazy" src="logo.png" alt="ODC — наверх"></a>
-    <nav aria-label="Справка"><button data-act="help">Покупателям</button><a href="https://odc-archive.com/" target="_blank" rel="noopener noreferrer">Сайт ODC <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
+    <nav aria-label="Справка"><button data-act="help">Покупателям</button><button data-act="collections">Коллекции</button></nav>
     <p>Независимый концепт • Заказы отключены</p>
   </footer>
   <dialog id="drawer" aria-labelledby="dialogTitle"><div id="panel"></div></dialog>

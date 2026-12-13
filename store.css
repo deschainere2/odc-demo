@@ -70,6 +70,8 @@ nav>*{display:inline-flex;align-items:center;min-height:44px}
 .thumbs button{width:clamp(72px,6.6vw,112px);aspect-ratio:1.6;overflow:hidden;opacity:.65}
 .thumbs button[aria-pressed=true]{opacity:1;outline:1px solid white;outline-offset:2px}
 .thumbs img{height:100%;object-fit:cover;filter:grayscale(1)}
+.thumbs picture{display:contents}
+@media(max-aspect-ratio:4/5){.thumbs picture img{object-position:center 21%}}
 .hero.switching .hero-copy{animation:appear .55s var(--ease)}
 .hero.switching .frames:before{content:'';position:absolute;z-index:1;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#fff1 0 1px,#0003 1px 3px);opacity:0;animation:tune .47s ease-out}
 @keyframes tune{0%{opacity:0;transform:translateY(-8%)}20%{opacity:.9}100%{opacity:0;transform:translateY(0)}}
@@ -119,6 +121,9 @@ dialog .btn:disabled{background:#aaa}
 .full-nav a:last-child{font-size:14px;letter-spacing:0;color:var(--faint)}
 .drawer-link{display:block;text-align:left;width:100%;margin-bottom:32px}
 .drawer-link img{height:160px;object-fit:cover;filter:grayscale(1);margin-bottom:12px;object-position:50% 28%}
+.drawer-link[data-act=cinema] img{object-position:center 65%}
+.drawer-link[data-act=spring] img,.contact [data-act=spring] img{object-position:25% center}
+.drawer-link[data-act=salina] img,.contact [data-act=salina] img{object-position:center 25%}
 .drawer-link .row{font-size:24px;letter-spacing:-.04em}
 .searchfield{width:100%;border:0;border-bottom:1px solid #666;background:none;padding:12px 0 16px;font-size:20px;border-radius:0}
 .searchfield:focus{outline:0;border-color:white}
@@ -191,7 +196,7 @@ dialog[data-page="film"] video{height:calc(100dvh - 72px);object-fit:contain}
   .btn:hover{background:#d7d7d7}
   .thumbs button:hover{opacity:1}
   .product-main:hover .portrait .second{opacity:1}
-  .product-main:hover .portrait img:first-child{opacity:0}
+  .product-main:hover .portrait img:first-child:not(:only-child){opacity:0}
   .filters button:hover{color:white}
   .sizes button:hover{border-color:white}
 }
@@ -315,7 +320,9 @@ header:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#
 .hero{height:100%;min-height:0;max-height:none;z-index:2;opacity:var(--intro);transform:scale(calc(.72 + var(--intro)*.28));transform-origin:42% 52%;border-radius:calc((1 - var(--intro))*9%);background:#080808}
 [inert]{pointer-events:none}
 .frames{transform:translate(var(--px,0px),var(--py,0px)) scale(1.015);transition:transform 1s var(--ease)}
-.frames>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;object-position:55% 22%;filter:grayscale(1);transition:opacity .65s var(--ease),transform 1.2s var(--ease);transform:scale(1.032)}
+.frames>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;object-position:72% 29%;filter:grayscale(1);transition:opacity .65s var(--ease),transform 1.2s var(--ease);transform:scale(1.032)}
+.hero.out-of-frame{visibility:hidden}
+.hero.out-of-frame .cue span,.hero.out-of-frame .broadcast-id i{animation-play-state:paused}
 .frames>picture>img.active{opacity:1;transform:none}
 .bottom{padding-bottom:max(72px,10svh);opacity:calc(var(--intro)*1.25 - .25);transform:translateY(calc((1 - var(--intro))*68px))}
 .broadcast-id,.cue,.code,.channel-row,.osd,.tvstamp,.readout,.contact span{font-family:'Courier New',monospace;font-size:12px;line-height:1.35;letter-spacing:.065em;text-transform:uppercase}
@@ -336,8 +343,8 @@ header:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#
 .glass{position:absolute;left:12.3%;top:8.45%;width:75.5%;height:67.9%;border-radius:13% / 16%;overflow:hidden;isolation:isolate;transform:perspective(1200px) translateZ(0);background:#000;clip-path:ellipse(100% 100% at 50% 50%);touch-action:pan-y pinch-zoom}
 .glass:after,.scan,.feed,.glass canvas{width:100%;height:100%;inset:0;position:absolute;display:block;pointer-events:none}
 .glass:after{content:'';background:radial-gradient(ellipse at 35% 12%,#fff2,transparent 58%),radial-gradient(ellipse at center,transparent 49%,#0007 80%,#000c);box-shadow:inset 0 0 4vw 1vw #000, inset 0 0 6px 1px #fff3;z-index:3}
-.glass .feed{opacity:0;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.98)}
-.glass .feed.on{opacity:1}
+.glass .feed{visibility:hidden;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.98)}
+.glass .feed.on{visibility:visible}
 .glass .still{overflow:hidden;transition:transform .32s ease-out}
 .still img{width:100%;height:100%;object-fit:cover}
 /* Вырез в экране CRT показывает отдельные кадры с контактных листов ODC. */
@@ -362,8 +369,8 @@ header:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#
 @media(hover:hover){.takes button:hover:before{background:white}}
 .glass canvas{opacity:0;image-rendering:pixelated;z-index:2}
 .scan{background:repeating-linear-gradient(#0000 0 2px,#0004 2px 3px);z-index:1}
-.scan:before{content:'';position:absolute;left:0;right:0;height:12%;background:linear-gradient(transparent,#fff2,transparent);animation:scan 5s linear infinite}
-@keyframes scan{from{top:-12%}to{top:105%}}
+.scan:before{content:'';position:absolute;top:0;left:0;right:0;height:12%;background:linear-gradient(transparent,#fff2,transparent);animation:scan 5s linear infinite}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(875%)}}
 .osd,.tvstamp{position:absolute;z-index:4;font-size:clamp(12px,1.3vw,20px);font-weight:bold;text-shadow:0 0 6px #fff7,1px 1px 2px #000}
 .osd{top:9%;inset-inline:9%;justify-content:space-between}
 .tvstamp{bottom:9%;right:9%;letter-spacing:-.08em;font-size:clamp(16px,1.75vw,28px);font-style:italic}
@@ -374,11 +381,12 @@ header:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#
 .channel-row{gap:4px;font-size:14px}
 .channel-row>b{margin-right:auto;white-space:nowrap;padding-left:6px;letter-spacing:.12em}
 .signal{display:flex;gap:2px;align-items:flex-end;height:16px}
-.signal i{width:2px;background:#fff;height:33%;animation:meter .85s ease-in-out infinite alternate}
+.signal i{width:2px;background:#fff;height:33%;transform-origin:bottom;animation:meter .85s ease-in-out infinite alternate}
 .signal i:nth-child(2){height:87%;animation-delay:-.3s}
 .signal i:nth-child(3){height:100%;animation-delay:-.55s}
 .signal i:nth-child(4){height:65%;animation-delay:-.14s}
-@keyframes meter{to{height:22%}}
+@keyframes meter{to{transform:scaleY(.28)}}
+#broadcast:not(.on-air) .signal i,#broadcast:not(.on-air) .scan:before{animation-play-state:paused}
 .channel-row button{height:44px;width:44px;color:#999;border:1px solid #494949}
 .channel-row button[aria-pressed=true]{color:#111;background:#eee;border-color:#eee}
 .episode h2,.bio h2,.lab h2,.visit h2{line-height:.99;letter-spacing:-.065em;font-weight:600}
@@ -386,7 +394,7 @@ header:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#
 .episode p{font-size:clamp(14px,1.15vw,19px);color:#c3c3c3;min-height:6em;line-height:1.5;text-wrap:pretty}
 .station .under{margin-top:12px}
 .scale{height:13px;margin-top:30px;background:repeating-linear-gradient(90deg,#777 0 1px,transparent 1px 9px);position:relative}
-.scale:after{content:'';position:absolute;bottom:-3px;top:-3px;width:3px;background:white;left:calc(var(--track)*99%)}
+.scale:after{content:'';position:absolute;inset:-3px 0;background:linear-gradient(90deg,white 3px,transparent 3px);transform:translateX(calc(var(--track)*99%))}
 #catalog{padding-top:72px}
 .product.await,.bio.await,.prose.await,.visit.await{transition:opacity .75s var(--ease),transform .9s var(--ease);animation:none}
 .product.await:not(.arrived),.bio.await:not(.arrived),.prose.await:not(.arrived),.visit.await:not(.arrived){opacity:0;transform:translateY(45px)}
@@ -485,7 +493,7 @@ header:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#
   .venue{width:86%;align-self:center}
 }
 @media(max-aspect-ratio:4/5){
-  .frames>picture>img{object-position:50% 46%}
+  .frames>picture>img{object-position:50% 16%}
 }
 @media(max-width:385px){
   .display{font-size:11.85vw}
@@ -511,6 +519,20 @@ header:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#
   .station .under{min-height:32px}
   .receiver{grid-template-columns:45vw 43vw;gap:3vw}
   .chassis{width:100%}
+}
+@media(max-width:820px),(pointer:coarse){
+  /* Не пересобираем тень всего телевизора и маску обложки на каждом кадре. */
+  .chassis{filter:none}
+  .chassis:before{content:'';position:absolute;inset:4% 6%;box-shadow:0 20px 34px #0009}
+  .glass{clip-path:none;transform:translateZ(0)}
+  .glass .still{transition:none;contain:paint}
+  .glass .feed{filter:grayscale(1)}
+  .hero{border-radius:0}
+  .frames{transform:none;transition:none}
+  .year{mix-blend-mode:normal}
+  .origin>img{clip-path:none;opacity:var(--entry)}
+  .portrait{contain:paint}
+  dialog::backdrop{backdrop-filter:none}
 }
 @media(prefers-reduced-motion:reduce){
   .transmission,.pinned{height:auto;overflow:visible}

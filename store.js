@@ -6,7 +6,6 @@ const findItem=id=>inventory.find(p=>p.id===id);
 const money=n=>new Intl.NumberFormat('ru-RU',{useGrouping:true}).format(n)+' ₽';
 const pad=n=>String(n).padStart(2,'0');
 const icon=name=>`<svg aria-hidden="true"><use href="#${name}"/></svg>`;
-const external=(path,title)=>`<a class="under" href="https://odc-archive.com/${path}" target="_blank" rel="noopener noreferrer">${title} ${icon('out')}</a>`;
 const btn=(action,title,arrow='right')=>`<button class="btn" data-act="${action}">${title} ${icon(arrow)}</button>`;
 const control=(key,label,shape,attributes='')=>`<button class="icon" aria-label="${label}" data-act="${key}" ${attributes}>${icon(shape)}</button>`;
 const drawer=$('#drawer'), panel=$('#panel'), hero=$('.hero');
@@ -38,7 +37,7 @@ function notify(text){
 }
 
 const channels=[
-  ['Коллекция','Cinema Club','Смотреть коллекцию','cinema'],
+  ['Коллекция','Summer ’25','Смотреть коллекцию','summer'],
   ['Архив','Santa Muerte','Открыть лукбук','look'],
   ['Москва','Шоурум','Как добраться','room']
 ];
@@ -53,7 +52,7 @@ function channel(i){
   $('#eyebrow').textContent=caption;
   $('h1').textContent=title;
   $('#slideNumber').textContent=pad(slide+1);
-  $('#mainAction').innerHTML=action+' '+icon(key==='look'?'right':'down');
+  $('#mainAction').innerHTML=action+' '+icon(key==='room'?'down':'right');
   $('#mainAction').dataset.act=key;
   hero.classList.remove('switching');
   void hero.offsetWidth;
@@ -81,9 +80,6 @@ document.addEventListener('keydown',e=>{
   }else if(!tv.inert&&scrollY<transmission.offsetHeight-innerHeight*.55)tuneTV((tvChannel+(e.key==='ArrowRight'?1:2))%3);
   else if(hero.getBoundingClientRect().bottom>innerHeight/2)channel(slide+(e.key==='ArrowRight'?1:-1));
 });
-function header(){ $('#header').classList.toggle('scrolled',scrollY>35); }
-window.addEventListener('scroll',header,{passive:true});
-header();
 const story=$('.words');
 if('IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
@@ -96,14 +92,15 @@ if('IntersectionObserver' in window){
   observer.observe(story);
 }
 
-function picture(p,n=0,classes=''){
+function picture(p,n=0,classes='',lazy=false){
   const detail=n===1&&['blank','resist','bullet'].includes(p.id);
-  return `<img class="${detail?'detail':'object'} ${classes}" src="${asset(p.id+n+'.webp')}" alt="${p.name} · ${p.view[n]}" draggable="false">`;
+  return `<img class="${detail?'detail':'object'} ${classes}" src="${asset(p.id+n+'.webp')}" ${lazy?'loading="lazy" decoding="async"':''} alt="${p.name} · ${p.view[n]}" draggable="false">`;
 }
 function like(p){
   return `<button class="icon heart" data-act="heart" data-id="${p.id}" aria-pressed="${saved.has(p.id)}" aria-label="${p.name} в избранном">${icon('heart')}</button>`;
 }
 const sorts={default:'По умолчанию',up:'Сначала дешевле',down:'Сначала дороже'};
+const canHover=matchMedia('(min-width:821px) and (hover:hover) and (pointer:fine)');
 function grid(){
   const list=inventory.filter(p=>category==='all'||category===p.category||(category==='cinema'&&p.line==='Cinema Club'));
   if(sort!=='default')list.sort((a,b)=>(a.price-b.price)*(sort==='up'?1:-1));
@@ -112,7 +109,7 @@ function grid(){
   $('#sortButton').firstChild.nodeValue=(sort==='default'?'Сортировка':sorts[sort])+' ';
   $('#grid').innerHTML=list.map(p=>`<article class="product">
     <button class="product-main" data-act="product" data-id="${p.id}" aria-label="${p.kind} ${p.name}, ${money(p.price)}">
-      <span class="portrait">${picture(p)}${picture(p,1,'second')}</span>
+      <span class="portrait">${picture(p,0,'',true)}${canHover.matches?picture(p,1,'second',true):''}</span>
       <span class="item-desc"><span>${p.name}</span><span class="price">${money(p.price)}</span></span>
       <span class="secondary">${p.kind} · ${p.color}</span>
     </button>${like(p)}</article>`).join('');
@@ -146,14 +143,16 @@ function side(page,title,content,back='',focus){
   openPage(page,title,`<div class="inner">${content}</div>`,back,focus);
 }
 const archiveData={
-  look:{name:'Santa Muerte',url:'santamuerte',images:['santa.webp','moto.webp','crossing.webp','street.jpg','exvoto.webp'],copy:'Мы начали с мексиканских ex-voto — рисунков, которыми люди благодарят за помощь. Нас заинтересовало, как рядом живут образы Девы Марии Гваделупской и Санта Муэрте. Эту встречу мы перенесли в уличную съёмку.'},
-  witch:{name:'Sweet Witches',url:'swettwitches',images:['witches.webp','witchbook.webp'],copy:'Весной 2023 года мы выпустили первую женскую коллекцию. Красили вещи вручную в несколько слоёв, рисовали на рабочих листах. Отпечатки поцелуев, которые оставили девушки из команды, перешли с бумаги на одежду.'},
-  summer:{name:'Summer ’25',url:'page72266515.html',images:['duo.webp','streetwear.webp'],copy:'В летней съёмке мы поставили рядом пары кадров. Попробуй проследить, как меняется силуэт, когда человек поворачивается или садится.'}
+  look:{name:'Santa Muerte',images:['santa.webp','moto.webp','crossing.webp','street.jpg','exvoto.webp'],copy:'Мы начали с мексиканских ex-voto — рисунков, которыми люди благодарят за помощь. Нас заинтересовало, как рядом живут образы Девы Марии Гваделупской и Санта Муэрте. Эту встречу мы перенесли в уличную съёмку.'},
+  witch:{name:'Sweet Witches',images:['witches.webp','witchbook.webp'],copy:'Весной 2023 года мы выпустили первую женскую коллекцию. Красили вещи вручную в несколько слоёв, рисовали на рабочих листах. Отпечатки поцелуев, которые оставили девушки из команды, перешли с бумаги на одежду.'},
+  summer:{name:'Summer ’25',images:['duo.webp','streetwear.webp'],copy:'В летней съёмке мы поставили рядом пары кадров. Попробуй проследить, как меняется силуэт, когда человек поворачивается или садится.'},
+  salina:{name:'Santa Marina Salina',images:['salina.webp','salina-print.webp','salina-river.webp'],copy:'Вышли на набережную в свободных рубашках и шортах из денима. Для белой футболки нарисовали рыбака с огромной рыбой на плече. На съёмку вместо улова взяли моток каната.'},
+  spring:{name:'Spring Summer ’23',images:['spring.webp','spring-book.webp'],copy:'Собрали весеннюю съёмку на одном листе. В первом ряду — длинные куртки и шорты, чуть ниже — принты на спинах футболок. А открываем серию кадром со съёмочной площадки.'}
 };
 function collections(){
-  const rows=[['cinema','Cinema Club','cinema.webp'],...Object.entries(archiveData).map(([k,v])=>[k,v.name,v.images[0]])];
+  const rows=[['cinema','Cinema Club','bullet1.webp'],...Object.entries(archiveData).map(([k,v])=>[k,v.name,v.images[0]])];
   side('collections','Наши коллекции',rows.map(([act,name,file])=>`<button class="drawer-link" data-act="${act}">
-    <img src="${asset(file)}" alt=""><span class="row">${name}${icon('right')}</span></button>`).join('')+btn('catalog','Все вещи'));
+    <img loading="lazy" decoding="async" src="${asset(file)}" alt=""><span class="row">${name}${icon('right')}</span></button>`).join('')+btn('catalog','Все вещи'));
 }
 function lookbook(act){
   const it=archiveData[act];
@@ -164,7 +163,7 @@ function lookbook(act){
     <h3 class="heading-3">${it.name}</h3>
     <p>${it.copy}</p>
     ${it.images.slice(1).map((file,i)=>`<img loading="lazy" src="${asset(file)}" alt="${it.name}, кадр ${i+2}">`).join('')}
-    <p>${external(it.url,'Посмотреть всю съёмку')}</p>
+    <p><button class="under" data-act="collections">Все коллекции ${icon('right')}</button></p>
     ${btn('catalog','В каталог')}</article>`,back);
 }
 function empty(title,body){
@@ -214,11 +213,11 @@ function detail(p){
     <div class="info"><span class="meta">${p.kind} · ${p.color}</span><h3 class="heading-3">${p.name}</h3>
       <span class="price">${money(p.price)}</span>
       <div class="row size-title">Размер <button data-act="guide" aria-expanded="false">Как выбрать</button></div>
-      <p id="guide" hidden>Измерь любимую вещь от подмышки до подмышки и от плеча до низа. Сверь значения с нашими замерами для этой модели.<br>${external(p.link,'Проверить размеры')}</p>
+      <p id="guide" hidden>Разложи похожую вещь на ровной поверхности. Измерь ширину от подмышки до подмышки и длину от плеча до низа. Возьми эти мерки с собой в шоурум, поможем подобрать размер.</p>
       <fieldset class="sizes" aria-label="Размер">${p.sizes.map(s=>`<button data-act="size" aria-pressed="${size===s}">${s}</button>`).join('')}</fieldset>
       <div class="message" aria-live="polite" hidden></div>${btn('add','В корзину','bag')}
       <p>${p.detail}</p><details><summary>Материалы</summary><p>${p.fabric}</p></details>
-      <details><summary>Доставка и самовывоз</summary><p>Примерить и забрать вещь можно у нас в московском шоуруме.</p><p>${external('deliveryandpayment','Как мы доставляем заказы')}</p></details>
+      <details><summary>Доставка и самовывоз</summary><p>Примерить и забрать вещь можно у нас в московском шоуруме. В демо доставка отключена.</p><p><button class="under" data-act="room">Как добраться ${icon('right')}</button></p></details>
       <div class="subnote">Демо. Цена и размеры могут отличаться от каталога ODC.</div>
     </div></div>`,from==='search'?'backSearch':from);
   showShot(0);
@@ -268,14 +267,14 @@ function demo(){
     ${cart.map(r=>`<p>${findItem(r.id).name} · ${r.size} × ${r.qty}</p>`).join('')}
     <div class="summary">Итого <span class="price">${money(sum())}</span></div>
     <p>Это демонстрация магазина. Заказ не отправлен, деньги не списаны. Вещи остались в корзине.</p>
-    <p>${external('','Официальный магазин ODC')}</p>${btn('cart','Вернуться в корзину','left')}`,'cart');
+    ${btn('cart','Вернуться в корзину','left')}`,'cart');
 }
 function help(){
   side('help','Покупателям',`<p>Это независимый дизайн-концепт магазина ODC.</p>
-    <details open><summary>Как купить вещь?</summary><p>Здесь мы показываем, как может работать магазин. Оформить заказ и проверить наличие можно на официальном сайте ODC.</p><p>${external('','Магазин ODC')}</p></details>
+    <details open><summary>Как собрать заказ?</summary><p>Выбери вещь и размер, добавь в корзину. В корзине можно изменить количество и посмотреть итоговую сумму. Наличие и цены указаны для примера.</p></details>
     <details><summary>Где примерить?</summary><p>Ждём тебя ежедневно с 13:00 до 21:00. Мы в Москве, на Малой Семёновской, д. 5, стр. 10.</p><p><button class="under" data-act="room">Показать шоурум ${icon('right')}</button></p></details>
-    <details><summary>Доставка и оплата</summary><p>${external('deliveryandpayment','Условия на сайте ODC')}</p></details>
-    <details><summary>О прототипе</summary><p>Для этого независимого концепта мы взяли фотографии вещей, видео и логотип с сайта ODC. Обе обложки Cinema Club и корпус телевизора создали с помощью ИИ. Содержимое корзины и избранное остаются в твоём браузере.</p></details>`);
+    <details><summary>Доставка и оплата</summary><p>В этом демо мы не принимаем оплату и не отправляем заказы.</p></details>
+    <details><summary>О прототипе</summary><p>Взяли фотографии, видео и логотип из материалов ODC. Корпус телевизора создали с помощью ИИ. Корзина и избранное сохраняются в твоём браузере.</p></details>`);
 }
 
 document.addEventListener('click',e=>{
@@ -298,9 +297,9 @@ document.addEventListener('click',e=>{
       <button data-act="catalog">Каталог</button><button data-act="collections">Коллекции</button>
       <button data-act="air">ODC TV</button><button data-act="search">Поиск</button><a href="#about">О нас</a>
       <button data-act="room">Шоурум</button><button data-act="help">Покупателям</button>
-      ${external('','Сайт ODC')}</nav>`);
+      </nav>`);
     case 'collections':return collections();
-    case 'look':case 'witch':case 'summer':return lookbook(act);
+    case 'look':case 'witch':case 'summer':case 'salina':case 'spring':return lookbook(act);
     case 'air':close();return startTV();
     case 'tuner':return tuneTV((tvChannel+1)%3);
     case 'watch':return tvChannel?lookbook(tvChannel===1?'look':'witch'):playFilm();
@@ -339,16 +338,18 @@ document.addEventListener('click',e=>{
     case 'help':return help();
   }
 });
+canHover.addEventListener('change',grid);
 grid();
 update();
 
 function playFilm(){
       openPage('film','Фильм ODC',`<video controls playsinline autoplay muted preload="auto" poster="${asset('studio.webp')}" src="${asset('odc.mp4')}"></video>`);
-      $('#panel video').onerror=()=>side('film','Фильм ODC',`<p>Видео недоступно в этом браузере.</p>${external('','Открыть сайт ODC')}`);
+      $('#panel video').onerror=()=>side('film','Фильм ODC',`<p>Видео недоступно в этом браузере.</p>${btn('collections','Наши коллекции')}`);
       $('#panel video').play().catch(()=>{});
 }
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const compact=matchMedia('(max-width: 820px), (pointer: coarse)');
 const transmission=$('.transmission'),pinned=$('.pinned'),tv=$('#broadcast'),feed=$('.feed');
 const screen=$('.glass'),noise=screen.querySelector('canvas'),ctx=noise.getContext('2d',{alpha:false});
 const origin=$('.origin'), lab=$('.press'), handle=lab.querySelector('input'), strip=$('.negative'), room=$('#room');
@@ -371,23 +372,33 @@ const camera=[
   [[1.08,0,3],[1.08,0,-3]],
   [[1,0,0],[1,0,0]]
 ];
-let tvChannel=0, currentFeed=0,staticFrame=0,pending=0, lastInk=-1, manualInk=false, anchored=false;
+let tvChannel=0, currentFeed=0,staticFrame=0,pending=0, lastInk=-1, manualInk=false;
 let visibleTV=false,switchedAt=performance.now(),latestAuto=-1;
 const clamp=n=>Math.min(1,Math.max(0,n));
 const step=(lo,hi,n)=>clamp((n-lo)/(hi-lo));
 const ease=n=>n*n*(3-2*n);
-const onScreen=(rect,h)=>rect.bottom>=-30&&rect.top<h+30;
+const onScreen=(rect,y,h)=>rect.bottom>=y-30&&rect.top<y+h+30;
+let buffer;
 function signalNoise(){
-  if(reduce.matches||!ctx)return;
+  if(reduce.matches||!ctx||!visibleTV||drawer.open)return;
   cancelAnimationFrame(staticFrame);
-  const buffer=ctx.createImageData(noise.width,noise.height),t0=performance.now();
+  const small=compact.matches;
+  if(!buffer||noise.width!==(small?104:250)){
+    noise.width=small?104:250;
+    noise.height=small?68:164;
+    buffer=ctx.createImageData(noise.width,noise.height);
+  }
+  const bits=new Uint32Array(buffer.data.buffer),t0=performance.now();
+  let last=-Infinity;
   function draw(t){
-    const p=(t-t0)/300;
-    if(p>=1){noise.style.opacity='0';return;}
-    const bits=new Uint32Array(buffer.data.buffer);
-    for(let i=0;i<bits.length;i++)bits[i]=0xff000000|((Math.random()*240)|0)*0x10101;
-    ctx.putImageData(buffer,0,0);
-    noise.style.opacity=String((1-p)*.86);
+    const p=clamp((t-t0)/(small?215:300));
+    if(p>=1||!visibleTV||drawer.open||reduce.matches){noise.style.opacity='0';return;}
+    if(t-last>=(small?48:30)){
+      for(let i=0;i<bits.length;i++)bits[i]=0xff000000|((Math.random()*240)|0)*0x10101;
+      ctx.putImageData(buffer,0,0);
+      noise.style.opacity=String((1-p)*.86);
+      last=t;
+    }
     staticFrame=requestAnimationFrame(draw);
   }
   staticFrame=requestAnimationFrame(draw);
@@ -406,13 +417,14 @@ function showTransmission(p){
   const frame=p<filmStop?0:Math.min(feeds.length-1,1+Math.floor(cursor));
   const index=Math.ceil(frame/takeButtons.length);
   const next=feeds[frame];
-  if(frame){
+  if(frame && (frame!==currentFeed||p!==lastProgress)){
     const [start,end]=camera[frame-1];
     const progress=clamp(cursor-(frame-1));
     const [zoom,x,y]=start.map((a,i)=>a+(end[i]-a)*progress);
     next.style.transform=reduce.matches?'none':`translate3d(${x.toFixed(2)}%,${y.toFixed(2)}%,0) scale(${zoom.toFixed(4)})`;
     if(frame===feeds.length-1)next.style.setProperty('--cut',reduce.matches?'0.5':progress.toFixed(3));
   }
+  lastProgress=p;
   if(currentFeed===frame)return;
   const backwards=frame<currentFeed;
   const old=feeds[currentFeed];
@@ -492,73 +504,111 @@ screen.setAttribute('aria-label','Смотреть фильм — Внутри O
 const timeMsk=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function timecodes(){
   if(document.hidden)return;
-  $('#msk').textContent=timeMsk.format(new Date());
+  if(!hero.inert)$('#msk').textContent=timeMsk.format(new Date());
   if(!visibleTV)return;
   const seconds=tvChannel===0&&feed.currentTime?Math.floor(feed.currentTime):Math.floor((performance.now()-switchedAt)/1000);
   $('.osd time').textContent='00:'+pad(Math.floor(seconds/60)%60)+':'+pad(seconds%60);
 }
 timecodes();
 setInterval(timecodes,1000);
-const writeVar=(el,key,value)=>el.style.setProperty('--'+key,String(value));
+const siteHeader=$('#header'),sig=$('.tvsig'),scale=$('.scale'),contact=$('.contact');
+let layout=null,lastProgress=-1;
+function writeVar(el,key,value){
+  const prop='--'+key;
+  if(el.style.getPropertyValue(prop)!==String(value))el.style.setProperty(prop,value);
+}
+// Позиции блоков в документе меняются при перевёрстке, а не при каждом свайпе.
+function measureMotion(y){
+  function box(el){
+    const r=el.getBoundingClientRect();
+    return {top:r.top+y,bottom:r.bottom+y,height:r.height};
+  }
+  const bounds=box(transmission);
+  return {
+    bounds,span:Math.max(1,bounds.height-pinned.offsetHeight),
+    tvBox:box(tv),rect:box(origin),bench:box(lab),film:box(strip),venue:box(room),
+    travel:Math.max(0,contact.scrollWidth-strip.clientWidth),
+    scrollHeight:document.documentElement.scrollHeight
+  };
+}
 function renderMotion(){
   pending=0;
-  const h=innerHeight, reduced=reduce.matches;
-  const bounds=transmission.getBoundingClientRect();
-  const span=Math.max(1,bounds.height-pinned.offsetHeight);
-  const p=clamp(-bounds.top/span);
-  if(!reduced)filmStop=filmCue+filmHoldPx/Math.max(600,span);
+  const y=window.scrollY,h=window.innerHeight,reduced=reduce.matches;
+  if(!layout)layout=measureMotion(y);
+  const {bounds,span,tvBox,rect,bench,film,venue,travel,scrollHeight}=layout;
+  const p=clamp((y-bounds.top)/span);
   const intro=p/filmCue;
-  const rect=origin.getBoundingClientRect(),bench=lab.getBoundingClientRect(),film=strip.getBoundingClientRect(),venue=room.getBoundingClientRect();
-  const scrollHeight=document.documentElement.scrollHeight;
-  const passed=intro>.65;
-  const z=reduced?1:ease(step(.024,.966,intro));
   const wasVisible=visibleTV;
-  visibleTV=(reduced?onScreen(tv.getBoundingClientRect(),h):(bounds.bottom>0&&intro>.4));
-  if(!reduced){
-    if(bounds.bottom>0||!anchored){
-      writeVar(pinned,'zoom',z.toFixed(4));
-      writeVar(pinned,'intro',(1-ease(step(.07,.85,intro))).toFixed(4));
-      writeVar(pinned,'tune',ease(step(.36,.83,intro)).toFixed(4));
-      writeVar(pinned,'words',ease(step(.66,1,intro)).toFixed(4));
-      writeVar(pinned,'track',p.toFixed(4));
-      if(latestAuto>=0&&intro>.55&&latestAuto<=.55&&visibleTV)signalNoise();
-      latestAuto=intro;
-    }
-    if(visibleTV||p===0)showTransmission(p);
-    if(hero.inert!==passed)hero.inert=passed;
-    if(tv.inert===passed)tv.inert=!passed;
-    if(wasVisible!==visibleTV||visibleTV)activeVideo();
-    anchored=bounds.bottom<=0;
-    writeVar($('#header'),'progress',clamp(scrollY/Math.max(1,scrollHeight-h)));
-    if(onScreen(rect,h)){
-      const n=step(0,1,(h-rect.top)/(h+rect.height));
-      writeVar(origin,'entry',ease(step(.03,.46,n)));
-      writeVar(origin,'run',n);
-    }
-    if(!onScreen(bench,h))manualInk=false;
-    if(!manualInk&&onScreen(bench,h))pressInk(Math.round(100*ease(step(.16,.76,(h-bench.top)/(h+bench.height)))));
-    if(onScreen(film,h)){
-      const travel=Math.max(0,$('.contact').scrollWidth-strip.clientWidth);
-      const n=step(.02,.99,(h-film.top)/(film.height+h));
-      writeVar(strip,'travel',(-n*travel).toFixed(1)+'px');
-    }
-    if(onScreen(venue,h))writeVar(room,'visit',ease(step(.02,.63,(h-venue.top)/(h+venue.height))));
-  }else{
+  visibleTV=reduced?onScreen(tvBox,y,h):bounds.bottom>y&&intro>.4;
+  if(visibleTV!==wasVisible)tv.classList.toggle('on-air',visibleTV);
+  siteHeader.classList.toggle('scrolled',y>35);
+  if(reduced){
     tv.inert=false;
     hero.inert=false;
     if(!manualInk)pressInk(60);
     activeVideo();
+    return;
   }
+  filmStop=filmCue+filmHoldPx/Math.max(600,span);
+  writeVar(siteHeader,'progress',clamp(y/Math.max(1,scrollHeight-h)).toFixed(4));
+  if(intro!==latestAuto){
+    if(intro<=1||latestAuto<1){
+      writeVar(pinned,'zoom',ease(step(.024,.966,intro)).toFixed(4));
+      writeVar(pinned,'intro',(1-ease(step(.07,.85,intro))).toFixed(4));
+      writeVar(pinned,'tune',ease(step(.36,.83,intro)).toFixed(4));
+      writeVar(pinned,'words',ease(step(.66,1,intro)).toFixed(4));
+      hero.classList.toggle('out-of-frame',intro>=.85);
+      const passed=intro>.65;
+      if(hero.inert!==passed)hero.inert=passed;
+      if(tv.inert===passed)tv.inert=!passed;
+    }
+    writeVar(sig,'track',p.toFixed(4));
+    writeVar(scale,'track',p.toFixed(4));
+    if(latestAuto>=0&&intro>.55&&latestAuto<=.55&&visibleTV)signalNoise();
+    latestAuto=intro;
+  }
+  if(visibleTV||p===0)showTransmission(p);
+  if(visibleTV!==wasVisible)activeVideo();
+  if(onScreen(rect,y,h)){
+    const n=step(0,1,(y+h-rect.top)/(h+rect.height));
+    writeVar(origin,'entry',ease(step(.03,.46,n)).toFixed(4));
+    writeVar(origin,'run',n.toFixed(4));
+  }
+  if(!onScreen(bench,y,h))manualInk=false;
+  else if(!manualInk)pressInk(Math.round(100*ease(step(.16,.76,(y+h-bench.top)/(h+bench.height)))));
+  if(onScreen(film,y,h)){
+    const n=step(.02,.99,(y+h-film.top)/(film.height+h));
+    writeVar(contact,'travel',(-n*travel).toFixed(1)+'px');
+  }
+  if(onScreen(venue,y,h))writeVar(room,'visit',ease(step(.02,.63,(y+h-venue.top)/(h+venue.height))).toFixed(4));
 }
 function refreshMotion(){
   if(!pending)pending=requestAnimationFrame(renderMotion);
 }
+function invalidateLayout(){
+  layout=null;
+  refreshMotion();
+}
 window.addEventListener('scroll',refreshMotion,{passive:true});
-window.addEventListener('resize',refreshMotion,{passive:true});
-window.addEventListener('pageshow',refreshMotion);
-document.addEventListener('visibilitychange',refreshMotion);
-reduce.addEventListener('change',refreshMotion);
-if('ResizeObserver' in window)new ResizeObserver(refreshMotion).observe(document.body);
+window.addEventListener('resize',invalidateLayout,{passive:true});
+window.addEventListener('pageshow',invalidateLayout);
+document.addEventListener('visibilitychange',activeVideo);
+drawer.addEventListener('close',activeVideo);
+reduce.addEventListener('change',()=>{
+  latestAuto=lastProgress=-1;
+  pinned.style.removeProperty('--zoom');
+  pinned.style.removeProperty('--intro');
+  pinned.style.removeProperty('--tune');
+  pinned.style.removeProperty('--words');
+  hero.classList.remove('out-of-frame');
+  invalidateLayout();
+  activeVideo();
+});
+if('ResizeObserver' in window){
+  const sizes=new ResizeObserver(invalidateLayout);
+  for(const node of [document.body,transmission,pinned,origin,lab,strip,contact,room,$('#grid')])sizes.observe(node);
+}
+
 if('IntersectionObserver' in window){
   const reveal=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -573,7 +623,7 @@ if('IntersectionObserver' in window){
     reveal.observe(node);
   }
 }
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+if(canHover.matches){
   hero.addEventListener('pointermove',e=>{
     if(reduce.matches||scrollY>35)return;
     writeVar(hero,'px',(e.clientX/innerWidth-.5)*-13+'px');
