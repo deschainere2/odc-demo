@@ -543,3 +543,125 @@ header:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#
   .negative{overflow:auto}
   .contact{transform:none}
 }
+
+/* Обложка Santa Muerte. В узком окне все три лица остаются в одном кадре. */
+.frames .riders img{object-position:center 14%;filter:none}
+.frames .summer img{object-position:center 26%}
+.hero-copy{min-width:0}
+.display{font-size:clamp(48px,7.45vw,146px)}
+.thumbs [data-channel="0"] img{object-position:center 27%}
+@media(max-aspect-ratio:4/5){
+  .frames .riders img{top:clamp(32px,46svh - 61vw,18svh);height:min(113vw,73svh);object-position:50% 35%;mask-image:linear-gradient(transparent,#000 13%,#000 68%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 13%,#000 68%,transparent)}
+  .frames .summer img{object-position:50% 16%}
+}
+@media(max-width:680px){
+  .display{font-size:11.35vw}
+}
+@media(max-width:365px){
+  .actions .btn{padding-inline:12px;gap:8px}
+}
+/* Витрина и фильтры */
+.filters .under{border:0;gap:6px;padding:0}
+.filters .under svg{width:15px;height:15px}
+#applied{margin:0 0 25px;border-color:#555;font-size:17px}
+.expand-grid{text-align:center;margin-top:34px}
+.expand-grid:has([hidden]){display:none}
+#loadMore{gap:20px;justify-content:space-between;font-size:16px;min-width:min(100%,285px)}
+#loadMore .code,.series-row .code,.viewer-nav .code{margin:0;color:#bbb}
+.photo-nav{flex-wrap:wrap}
+.photo-nav .shot{width:clamp(40px,4vw,55px)}
+.photo-caption{white-space:nowrap}
+.related{display:flex;width:100%;justify-content:space-between;margin-bottom:12px;text-align:left;border-color:var(--line)}
+.sort-opt .code{color:var(--faint);margin:0}
+@media(max-width:850px){
+  .filters{max-width:none;gap:0 20px;align-items:center}
+  .filters .quick{display:none}
+  .filters .under{font-size:inherit}
+  .photo-nav .shot{width:clamp(32px,10.5vw,50px)}
+  .photo-nav{gap:7px}
+}
+/* Архив и серии */
+dialog[data-page="collections"],dialog[data-page="album"],#viewer{width:100%;background:#090909}
+dialog:is([data-page="collections"],[data-page="album"]) .drawer-top{padding-inline:var(--edge);background:#090909fa}
+.archive-index,.album{width:100%;max-width:1760px;margin:auto;padding:0 var(--edge) 72px}
+.archive-heading{display:flex;justify-content:space-between;align-items:center;margin:clamp(24px,4vw,68px) 0 24px}
+.archive-heading h3,.story-note h3,.continue-book button:last-child{font-size:clamp(36px,4.8vw,82px);font-weight:600;letter-spacing:-.065em;line-height:1}
+.archive-heading h3 sup{font:500 14px/1.1 'Courier New',monospace;letter-spacing:0;color:#aaa;vertical-align:top}
+.archive-heading .under{border:0;gap:10px;padding:0}
+.book-grid,.series-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 16px}
+.book-cover{text-align:left;min-width:0;align-self:start}
+.jacket{display:block;position:relative;overflow:hidden;aspect-ratio:1.55;background:#171717}
+.jacket img{height:100%;object-fit:cover;filter:grayscale(1);transition:transform .65s var(--ease),filter .6s var(--ease)}
+[data-act=summer] .jacket img{object-position:50% 22%}
+[data-act=salina] .jacket img{object-position:50% 23%}
+[data-act=spring] .jacket img{object-position:22% center}
+[data-act=witch] .jacket img{object-position:66% center}
+.book-cover .row{padding-block:14px 0;font-size:clamp(17px,1.8vw,30px);justify-content:flex-start;letter-spacing:-.045em;line-height:1.12;gap:12px}
+.book-cover .code{margin:0;color:#999;font-size:12px}
+.book-cover .row svg,.series-row svg{margin-left:auto;width:20px}
+.series-grid{gap:0 28px}
+.series-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.5vw,26px);letter-spacing:-.04em}
+.series-row img{width:66px;aspect-ratio:1.2;object-fit:cover;filter:grayscale(1)}
+.series-row .code{margin-left:auto}
+.series-row svg{margin-left:0}
+.album{padding-top:clamp(16px,3vw,54px)}
+.album-intro{display:grid;grid-template-columns:56fr 44fr;align-items:center;margin-bottom:clamp(32px,5vw,85px)}
+.story-note{padding:10px 0 10px clamp(36px,6vw,120px)}
+.story-note h3{margin:18px 0 24px}
+.story-note p:not(.code){font-size:clamp(16px,1.28vw,22px);max-width:38ch;line-height:1.55;color:#ccc;margin:0 0 30px}
+.story-note .btn{max-width:310px}
+.album-grid{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.page-photo{display:block;position:relative;width:100%;min-width:0;cursor:zoom-in;background:#161616}
+.page-photo img{width:100%;height:auto;max-height:none;object-fit:contain}
+.page-photo>span{display:grid;place-items:center;position:absolute;bottom:12px;right:12px;width:36px;height:36px;background:#111b;color:white;border:1px solid #fff4}
+.page-photo svg{width:18px}
+.album-intro .page-photo img{max-height:75svh;object-fit:cover;object-position:center 20%}
+.album[data-book=summer] .album-intro .page-photo img{object-fit:contain;background:#090909}
+.album[data-book=athletic] .album-intro .page-photo img{object-position:center 38%}
+.album[data-book=salina] .album-intro .page-photo img{object-position:center 15%}
+.album-grid .full-sheet,.album-grid .page-photo:last-child:nth-child(odd){grid-column:1/-1}
+.album-grid .full-sheet{max-width:1080px;justify-self:center}
+.continue-book{margin-top:54px;border-top:1px solid var(--line);padding-top:34px;display:flex;justify-content:space-between;align-items:center;gap:28px}
+.continue-book button:last-child{display:flex;align-items:center;gap:.45em;flex-wrap:wrap;justify-content:flex-end;font-size:clamp(26px,3.8vw,60px)}
+.continue-book .code{width:100%;text-align:right;color:#aaa;margin-bottom:0}
+.continue-book button:last-child svg{width:.8em;height:.8em}
+#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;height:100dvh}
+.viewer-bar,.viewer-nav{display:flex;align-items:center;justify-content:space-between;padding:8px var(--edge);gap:24px}
+.viewer-nav{justify-content:center;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.lightbox{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+.lightbox img{height:100%;object-fit:contain}
+.lightbox .sheet-view{height:auto;max-width:1400px;margin:auto}
+@media(hover:hover){
+  .book-cover:hover img,.series-row:hover img{filter:none}
+  .book-cover:hover img{transform:scale(1.055)}
+}
+@media(max-width:850px){
+  .book-grid,.series-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+  .series-grid{gap:0 22px}
+  .album-intro{grid-template-columns:1fr}
+  .album-grid{gap:12px}
+  .story-note{padding:24px 0 0}
+  .story-note .code{margin:0}
+  .story-note p:not(.code){max-width:55ch;margin-bottom:22px}
+  .story-note h3{font-size:clamp(40px,8vw,60px);margin:14px 0 18px}
+  .album-intro .page-photo img{max-height:52svh}
+  .album[data-book=summer] .album-intro .page-photo img{object-fit:cover}
+}
+@media(max-width:680px){
+  .archive-heading{margin:28px 0 18px}
+  .archive-heading h3{font-size:34px}
+  .archive-heading h3 sup{font-size:11px}
+  .archive-heading .under{font-size:12px}
+  .book-grid{gap:18px 10px}
+  .jacket{aspect-ratio:1.14}
+  .book-cover .code{display:none}
+  .book-cover .row{font-size:clamp(14px,3.95vw,21px);line-height:1.2;gap:4px;padding-top:7px;min-height:36px}
+  .book-cover .row svg{width:15px;height:16px}
+  .series-grid,.album-grid{grid-template-columns:1fr}
+  .series-row{font-size:19px}
+  .story-note .btn{max-width:none}
+  .continue-book{margin-top:32px;align-items:flex-start;flex-direction:column-reverse}
+  .continue-book button:last-child{justify-content:flex-start;font-size:8vw;gap:10px}
+  .continue-book .code{text-align:left}
+  .continue-book .under{border:none}
+}
